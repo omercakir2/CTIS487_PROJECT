@@ -1,0 +1,42 @@
+# --- Gradle ---
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# --- Local machine settings (SDK path etc.) ---
+local.properties
+
+# --- Android Studio / IntelliJ ---
+# Each teammate's IDE settings stay on their own machine
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- Generated / build outputs ---
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+gen/
+bin/
+release/
+
+# --- Signing keys (never share) ---
+*.jks
+*.keystore
+
+# --- Logs & temp files ---
+*.log
+*.hprof
+*.tmp
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+desktop.ini
