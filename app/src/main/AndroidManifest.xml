@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CTIS487_Project">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.menu.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
