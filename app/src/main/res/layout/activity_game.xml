@@ -68,6 +68,31 @@
                 app:drawableStartCompat="@drawable/ic_star"
                 tools:text="20" />
         </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/SynoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/game_lives_label" />
+
+            <TextView
+                android:id="@+id/tvLives"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/error"
+                android:textSize="22sp"
+                tools:text="♥ 3" />
+        </LinearLayout>
     </LinearLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
