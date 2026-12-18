@@ -70,7 +70,12 @@ class GameActivity : AppCompatActivity() {
         binding.btnSkip.isEnabled = false
         updateHud()
 
-        handler.postDelayed({ nextCard() }, GameConstants.NEXT_CARD_DELAY_MS)
+        if (chosen == word.answer) {
+            handler.postDelayed({ nextCard() }, GameConstants.NEXT_CARD_DELAY_MS)
+        } else {
+            handler.postDelayed({ adapter.flip(position) }, GameConstants.FLIP_DELAY_MS)
+            handler.postDelayed({ nextCard() }, GameConstants.WRONG_NEXT_CARD_DELAY_MS)
+        }
     }
 
     private fun nextCard() {

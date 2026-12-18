@@ -12,6 +12,7 @@ import com.example.ctis487_project.databinding.ItemCardBinding
  * Shows one word card (item_card.xml) per position.
  * The card layout has 5 option slots; unused slots are hidden
  * (the JSON contract gives 4 options).
+ * After a wrong answer the card flips to its back face (meaning + synonyms).
  */
 class CardAdapter(
     private val words: List<Word>,
@@ -20,6 +21,12 @@ class CardAdapter(
 
     // position -> chosen option (null = "I don't know"). Present = card answered.
     private val selections = mutableMapOf<Int, String?>()
+    private val flipped = mutableSetOf<Int>()   // cards showing their back face
+
+    companion object {
+        private const val PAYLOAD_REVEAL = "reveal"
+        private const val PAYLOAD_FLIP = "flip"
+    }
 
     inner class CardViewHolder(val binding: ItemCardBinding) :
         RecyclerView.ViewHolder(binding.root) {
@@ -38,10 +45,39 @@ class CardAdapter(
 
     override fun onBindViewHolder(holder: CardViewHolder, position: Int) {
         val word = words[position]
+        val b = holder.binding
+
+        b.tvTargetWord.text = word.word
+        bindOptions(holder, position)
+
+        // Back face content
+        b.tvBackWord.text = word.word
+        b.tvBackAnswer.text = word.answer
+        b.tvBackMeaning.text = word.meaning
+        b.tvBackSynonyms.text = word.synonyms.joinToString(" · ")
+
+        // Recycled views may still be rotated: reset, then show the right face
+        val isFlipped = position in flipped
+        b.cardRoot.rotationY = 0f
+        b.cardBack.rotationY = 0f
+        b.cardRoot.visibility = if (isFlipped) View.INVISIBLE else View.VISIBLE
+        b.cardBack.visibility = if (isFlipped) View.VISIBLE else View.GONE
+    }
+
+    // Partial update: only recolor options or run the flip, keep the same view
+    override fun onBindViewHolder(holder: CardViewHolder, position: Int, payloads: MutableList<Any>) {
+        when {
+            PAYLOAD_FLIP in payloads ->
+                CardFlipAnimator.flip(holder.binding.cardRoot, holder.binding.cardBack)
+            PAYLOAD_REVEAL in payloads -> bindOptions(holder, position)
+            else -> onBindViewHolder(holder, position)
+        }
+    }
+
+    private fun bindOptions(holder: CardViewHolder, position: Int) {
+        val word = words[position]
         val answered = selections.containsKey(position)
         val chosen = selections[position]
-
-        holder.binding.tvTargetWord.text = word.word
 
         holder.optionViews.forEachIndexed { i, tv ->
             val option = word.options.getOrNull(i)
@@ -69,9 +105,15 @@ class CardAdapter(
         }
     }
 
-    /** Marks the card as answered and redraws it with correct/wrong colors. */
+    /** Marks the card as answered and recolors its options (correct/wrong). */
     fun reveal(position: Int, chosen: String?) {
         selections[position] = chosen
-        notifyItemChanged(position)
+        notifyItemChanged(position, PAYLOAD_REVEAL)
+    }
+
+    /** Turns the card to its back face with the flip animation. */
+    fun flip(position: Int) {
+        flipped.add(position)
+        notifyItemChanged(position, PAYLOAD_FLIP)
     }
 }

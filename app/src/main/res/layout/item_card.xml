@@ -89,4 +89,82 @@
             </LinearLayout>
         </FrameLayout>
     </LinearLayout>
+
+    <!-- Back face: shown after a wrong answer (flip) -->
+    <LinearLayout
+        android:id="@+id/cardBack"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_card"
+        android:elevation="6dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvBackWord"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_card_header"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="36sp"
+            tools:text="Whistle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/SynoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/card_answer_label" />
+
+            <TextView
+                android:id="@+id/tvBackAnswer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/success"
+                android:textSize="24sp"
+                tools:text="Glad" />
+
+            <TextView
+                style="@style/SynoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/card_meaning_label" />
+
+            <TextView
+                android:id="@+id/tvBackMeaning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:textColor="@color/card_text"
+                android:textSize="18sp"
+                tools:text="Feeling or showing pleasure" />
+
+            <TextView
+                style="@style/SynoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/card_synonyms_label" />
+
+            <TextView
+                android:id="@+id/tvBackSynonyms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/card_text"
+                android:textSize="18sp"
+                tools:text="Glad · Joyful · Cheerful" />
+        </LinearLayout>
+    </LinearLayout>
 </FrameLayout>
