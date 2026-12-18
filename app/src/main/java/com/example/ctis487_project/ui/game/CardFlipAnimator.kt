@@ -8,37 +8,44 @@ import android.view.animation.DecelerateInterpolator
 import androidx.core.animation.doOnEnd
 import com.example.ctis487_project.util.GameConstants
 
-/** Turns a card from its front view to its back view around the Y axis. */
+/** Turns a card around the Y axis: [from] face disappears, [to] face appears. */
 object CardFlipAnimator {
 
-    fun flip(front: View, back: View) {
-        // Move the "camera" far away so the card does not stretch while rotating
-        val distance = 8000 * front.resources.displayMetrics.density
-        front.cameraDistance = distance
-        back.cameraDistance = distance
+    var isRunning = false
+        private set
 
-        // 1) Front turns 0° -> 90° (edge-on, invisible)
-        val frontOut = ObjectAnimator.ofFloat(front, View.ROTATION_Y, 0f, 90f).apply {
+    fun flip(from: View, to: View) {
+        if (isRunning) return
+        isRunning = true
+
+        // Move the "camera" far away so the card does not stretch while rotating
+        val distance = 8000 * from.resources.displayMetrics.density
+        from.cameraDistance = distance
+        to.cameraDistance = distance
+
+        // 1) Visible face turns 0° -> 90° (edge-on, invisible)
+        val out = ObjectAnimator.ofFloat(from, View.ROTATION_Y, 0f, 90f).apply {
             duration = GameConstants.FLIP_HALF_DURATION_MS
             interpolator = AccelerateInterpolator()
         }
 
-        // 2) At 90°: hide the front, show the back (starting edge-on at -90°)
-        frontOut.doOnEnd {
-            front.visibility = View.INVISIBLE
-            front.rotationY = 0f
-            back.rotationY = -90f
-            back.visibility = View.VISIBLE
+        // 2) At 90°: hide it, show the other face (starting edge-on at -90°)
+        out.doOnEnd {
+            from.visibility = View.INVISIBLE
+            from.rotationY = 0f
+            to.rotationY = -90f
+            to.visibility = View.VISIBLE
         }
 
-        // 3) Back turns -90° -> 0° (faces the player)
-        val backIn = ObjectAnimator.ofFloat(back, View.ROTATION_Y, -90f, 0f).apply {
+        // 3) Other face turns -90° -> 0° (faces the player)
+        val `in` = ObjectAnimator.ofFloat(to, View.ROTATION_Y, -90f, 0f).apply {
             duration = GameConstants.FLIP_HALF_DURATION_MS
             interpolator = DecelerateInterpolator()
         }
 
         AnimatorSet().apply {
-            playSequentially(frontOut, backIn)
+            playSequentially(out, `in`)
+            doOnEnd { this@CardFlipAnimator.isRunning = false }
             start()
         }
     }

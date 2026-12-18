@@ -47,6 +47,9 @@ class CardAdapter(
         val word = words[position]
         val b = holder.binding
 
+        // A recycled card may still be slid away by the swipe animation
+        b.root.translationX = 0f
+
         b.tvTargetWord.text = word.word
         bindOptions(holder, position)
 
@@ -66,11 +69,15 @@ class CardAdapter(
 
     // Partial update: only recolor options or run the flip, keep the same view
     override fun onBindViewHolder(holder: CardViewHolder, position: Int, payloads: MutableList<Any>) {
-        when {
-            PAYLOAD_FLIP in payloads ->
-                CardFlipAnimator.flip(holder.binding.cardRoot, holder.binding.cardBack)
-            PAYLOAD_REVEAL in payloads -> bindOptions(holder, position)
-            else -> onBindViewHolder(holder, position)
+        if (payloads.isEmpty()) {
+            onBindViewHolder(holder, position)
+            return
+        }
+        val b = holder.binding
+        if (PAYLOAD_REVEAL in payloads) bindOptions(holder, position)
+        if (PAYLOAD_FLIP in payloads) {
+            if (position in flipped) CardFlipAnimator.flip(b.cardRoot, b.cardBack)
+            else CardFlipAnimator.flip(b.cardBack, b.cardRoot)
         }
     }
 
@@ -111,9 +118,10 @@ class CardAdapter(
         notifyItemChanged(position, PAYLOAD_REVEAL)
     }
 
-    /** Turns the card to its back face with the flip animation. */
-    fun flip(position: Int) {
-        flipped.add(position)
+    /** Turns the card to its other face (front <-> back) with the flip animation. */
+    fun toggleFlip(position: Int) {
+        if (CardFlipAnimator.isRunning) return
+        if (!flipped.add(position)) flipped.remove(position)
         notifyItemChanged(position, PAYLOAD_FLIP)
     }
 }

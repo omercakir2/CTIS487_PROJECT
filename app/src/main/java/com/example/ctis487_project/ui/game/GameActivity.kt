@@ -3,13 +3,18 @@ package com.example.ctis487_project.ui.game
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.GestureDetector
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.doOnNextLayout
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.ctis487_project.R
 import com.example.ctis487_project.data.model.Word
 import com.example.ctis487_project.databinding.ActivityGameBinding
 import com.example.ctis487_project.util.GameConstants
+import kotlin.math.abs
 
 class GameActivity : AppCompatActivity() {
 
@@ -24,8 +29,12 @@ class GameActivity : AppCompatActivity() {
     private var wrongCount = 0
     private val wrongWords = ArrayList<Word>() // for the Kelime Defteri / result screen later
     private var answered = false               // current card already answered?
+    private var isSliding = false              // slide-out animation running?
+    private var swipeDetected = false          // set by onFling, read by the touch listener
 
     private val handler = Handler(Looper.getMainLooper())
+    private val autoNext = Runnable { goNext() }
+    private val autoFlip = Runnable { adapter.toggleFlip(currentIndex) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,9 +55,53 @@ class GameActivity : AppCompatActivity() {
         binding.rvCards.adapter = adapter
 
         binding.progressGame.max = words.size
-        binding.btnSkip.setOnClickListener { onAnswer(currentIndex, null) }
+        // Before answering: "I don't know". After answering: "Next"
+        binding.btnSkip.setOnClickListener {
+            if (answered) goNext() else onAnswer(currentIndex, null)
+        }
 
+        setupGestures()
         updateHud()
+    }
+
+    private fun setupGestures() {
+        val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+
+            override fun onFling(
+                e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float
+            ): Boolean {
+                if (e1 == null) return false
+                val dx = e2.x - e1.x
+                val dy = e2.y - e1.y
+                val isLeftSwipe = dx < -GameConstants.SWIPE_MIN_DISTANCE &&
+                        abs(velocityX) > GameConstants.SWIPE_MIN_VELOCITY &&
+                        abs(dx) > abs(dy)
+                if (isLeftSwipe) {
+                    swipeDetected = true
+                    goNext()
+                }
+                return isLeftSwipe
+            }
+
+            override fun onSingleTapUp(e: MotionEvent): Boolean {
+                onCardTap()
+                return false
+            }
+        })
+
+        // The RecyclerView shows every touch to this listener before the card's options
+        binding.rvCards.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
+            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                detector.onTouchEvent(e)
+                if (swipeDetected) {
+                    // Take the touch: the option under the finger gets CANCEL, not a click
+                    swipeDetected = false
+                    return true
+                }
+                return false
+            }
+        })
     }
 
     /** [chosen] is null when the player pressed "I don't know". */
@@ -57,7 +110,8 @@ class GameActivity : AppCompatActivity() {
         answered = true
 
         val word = words[position]
-        if (chosen == word.answer) {
+        val isCorrect = chosen == word.answer
+        if (isCorrect) {
             score += GameConstants.POINTS_PER_CORRECT
             correctCount++
         } else {
@@ -67,14 +121,42 @@ class GameActivity : AppCompatActivity() {
         }
 
         adapter.reveal(position, chosen)
-        binding.btnSkip.isEnabled = false
+        binding.btnSkip.setText(R.string.game_next)
         updateHud()
 
-        if (chosen == word.answer) {
-            handler.postDelayed({ nextCard() }, GameConstants.NEXT_CARD_DELAY_MS)
+        if (isCorrect) {
+            handler.postDelayed(autoNext, GameConstants.NEXT_CARD_DELAY_MS)
         } else {
-            handler.postDelayed({ adapter.flip(position) }, GameConstants.FLIP_DELAY_MS)
-            handler.postDelayed({ nextCard() }, GameConstants.WRONG_NEXT_CARD_DELAY_MS)
+            // Show the back face and wait for the player (swipe or Next)
+            handler.postDelayed(autoFlip, GameConstants.FLIP_DELAY_MS)
+            binding.tvHint.setText(R.string.game_hint_swipe)
+        }
+    }
+
+    /** Tap on an answered card: turn it over (and stop the automatic next card). */
+    private fun onCardTap() {
+        if (!answered || isSliding) return
+        handler.removeCallbacks(autoNext)
+        handler.removeCallbacks(autoFlip)
+        adapter.toggleFlip(currentIndex)
+        binding.tvHint.setText(R.string.game_hint_swipe)
+    }
+
+    /** Swipe left, Next button or the automatic timer: slide the card away. */
+    private fun goNext() {
+        if (!answered || isSliding || CardFlipAnimator.isRunning) return
+        handler.removeCallbacks(autoNext)
+        handler.removeCallbacks(autoFlip)
+
+        val card = binding.rvCards.layoutManager?.findViewByPosition(currentIndex)
+        if (card == null) {
+            nextCard()
+            return
+        }
+        isSliding = true
+        CardSwipeAnimator.slideOut(card) {
+            isSliding = false
+            nextCard()
         }
     }
 
@@ -86,7 +168,13 @@ class GameActivity : AppCompatActivity() {
         }
         answered = false
         binding.rvCards.scrollToPosition(currentIndex)
-        binding.btnSkip.isEnabled = true
+        // When the new card is laid out, slide it in from the right
+        binding.rvCards.doOnNextLayout {
+            binding.rvCards.layoutManager?.findViewByPosition(currentIndex)
+                ?.let { CardSwipeAnimator.slideIn(it) }
+        }
+        binding.btnSkip.setText(R.string.game_skip)
+        binding.tvHint.setText(R.string.game_hint)
         updateHud()
     }
 
