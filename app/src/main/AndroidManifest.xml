@@ -24,6 +24,10 @@
         <activity
             android:name=".ui.game.GameActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.game.ResultActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
