@@ -14,12 +14,14 @@ import com.example.ctis487_project.R
 import com.example.ctis487_project.data.model.Word
 import com.example.ctis487_project.databinding.ActivityGameBinding
 import com.example.ctis487_project.util.GameConstants
+import com.example.ctis487_project.util.SoundManager
 import kotlin.math.abs
 
 class GameActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityGameBinding
     private lateinit var adapter: CardAdapter
+    private lateinit var sounds: SoundManager
 
     private lateinit var words: List<Word>
     private var currentIndex = 0
@@ -34,12 +36,14 @@ class GameActivity : AppCompatActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val autoNext = Runnable { goNext() }
-    private val autoFlip = Runnable { adapter.toggleFlip(currentIndex) }
+    private val autoFlip = Runnable { flipCurrentCard() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityGameBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        sounds = SoundManager(this)
 
         // Shuffle the question order and the options of each card
         words = FakeWords.list
@@ -112,9 +116,11 @@ class GameActivity : AppCompatActivity() {
         val word = words[position]
         val isCorrect = chosen == word.answer
         if (isCorrect) {
+            sounds.playCorrect()
             score += GameConstants.POINTS_PER_CORRECT
             correctCount++
         } else {
+            sounds.playWrong()
             lives--
             wrongCount++
             wrongWords.add(word)
@@ -138,8 +144,13 @@ class GameActivity : AppCompatActivity() {
         if (!answered || isSliding) return
         handler.removeCallbacks(autoNext)
         handler.removeCallbacks(autoFlip)
-        adapter.toggleFlip(currentIndex)
+        flipCurrentCard()
         binding.tvHint.setText(R.string.game_hint_swipe)
+    }
+
+    /** Flips the current card and plays the flip sound (only if it really flipped). */
+    private fun flipCurrentCard() {
+        if (adapter.toggleFlip(currentIndex)) sounds.playFlip()
     }
 
     /** Swipe left, Next button or the automatic timer: slide the card away. */
@@ -195,6 +206,7 @@ class GameActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
+        sounds.release()
         super.onDestroy()
     }
 }

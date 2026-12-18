@@ -118,10 +118,14 @@ class CardAdapter(
         notifyItemChanged(position, PAYLOAD_REVEAL)
     }
 
-    /** Turns the card to its other face (front <-> back) with the flip animation. */
-    fun toggleFlip(position: Int) {
-        if (CardFlipAnimator.isRunning) return
+    /**
+     * Turns the card to its other face (front <-> back) with the flip animation.
+     * Returns false if a flip is already running (nothing happens).
+     */
+    fun toggleFlip(position: Int): Boolean {
+        if (CardFlipAnimator.isRunning) return false
         if (!flipped.add(position)) flipped.remove(position)
         notifyItemChanged(position, PAYLOAD_FLIP)
+        return true
     }
 }
