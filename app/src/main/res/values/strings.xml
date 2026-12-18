@@ -13,6 +13,10 @@
     <string name="game_question_label">QUESTION</string>
     <string name="game_hint">Tap the synonym of the word on top</string>
     <string name="game_skip">I don\'t know</string>
+    <string name="game_lives_label">LIVES</string>
+    <string name="game_question_format">%1$d / %2$d</string>
+    <string name="game_lives_format">♥ %1$d</string>
+    <string name="game_finished">Game finished! Score: %1$d</string>
 
     <!-- Game over -->
     <string name="over_title">Game Over</string>
