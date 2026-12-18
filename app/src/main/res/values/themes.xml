@@ -1,9 +1,79 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CTIS487_Project" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SynoMatch" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="Theme.CTIS487_Project" parent="Base.Theme.CTIS487_Project" />
+    <!-- Buttons -->
+    <!--
+        Buttons are androidx.appcompat.widget.AppCompatButton with their own
+        drawable backgrounds, so they look the same whatever the app theme is.
+    -->
+    <style name="SynoButton">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="drawableTint">@color/white</item>
+    </style>
+
+    <style name="SynoButton.Light">
+        <item name="android:background">@drawable/bg_button_white</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="drawableTint">@color/primary</item>
+    </style>
+
+    <style name="SynoButton.Translucent">
+        <item name="android:background">@drawable/bg_button_translucent</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="drawableTint">@color/white</item>
+    </style>
+
+    <style name="SynoButton.Outlined">
+        <item name="android:background">@drawable/bg_button_outlined</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="drawableTint">@color/primary</item>
+    </style>
+
+    <!-- A candidate word on the card -->
+    <style name="CardOption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:background">@drawable/bg_option</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/card_text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Small grey caps label -->
+    <style name="SynoLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
 </resources>

@@ -1,3 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CTIS487_Project</string>
+    <string name="app_name">SynoMatch</string>
+    <string name="logo_symbol" translatable="false">≈</string>
+
+    <!-- Start -->
+    <string name="start_tagline">Find the word closest in meaning</string>
+    <string name="start_play">Start</string>
+    <string name="start_podium">Podium</string>
+
+    <!-- Game -->
+    <string name="game_score_label">SCORE</string>
+    <string name="game_question_label">QUESTION</string>
+    <string name="game_hint">Tap the synonym of the word on top</string>
+    <string name="game_skip">I don\'t know</string>
+
+    <!-- Game over -->
+    <string name="over_title">Game Over</string>
+    <string name="over_score_label">YOUR SCORE</string>
+    <string name="over_correct">Correct</string>
+    <string name="over_wrong">Wrong</string>
+    <string name="over_name_hint">Your name</string>
+    <string name="over_save">Save to podium</string>
+    <string name="over_play_again">Play again</string>
+    <string name="over_home">Home</string>
+
+    <!-- Podium -->
+    <string name="podium_title">Podium</string>
+    <string name="podium_subtitle">Best scores</string>
+    <string name="podium_col_rank">RANK</string>
+    <string name="podium_col_name">NAME</string>
+    <string name="podium_col_points">POINTS</string>
+    <string name="podium_empty">No scores yet</string>
+    <string name="podium_home">Home</string>
 </resources>
