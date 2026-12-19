@@ -1,5 +1,6 @@
 package com.example.ctis487_project.ui.game
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -11,6 +12,7 @@ import androidx.core.view.doOnNextLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.ctis487_project.R
+import com.example.ctis487_project.data.local.AppDatabase
 import com.example.ctis487_project.data.model.Word
 import com.example.ctis487_project.databinding.ActivityGameBinding
 import com.example.ctis487_project.util.GameConstants
@@ -37,6 +39,8 @@ class GameActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private val autoNext = Runnable { goNext() }
     private val autoFlip = Runnable { flipCurrentCard() }
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -136,6 +140,10 @@ class GameActivity : AppCompatActivity() {
             // Show the back face and wait for the player (swipe or Next)
             handler.postDelayed(autoFlip, GameConstants.FLIP_DELAY_MS)
             binding.tvHint.setText(R.string.game_hint_swipe)
+
+            if (lives <= 0) {
+                handler.postDelayed(autoNext, GameConstants.FLIP_DELAY_MS + 2000L)
+            }
         }
     }
 
@@ -200,8 +208,19 @@ class GameActivity : AppCompatActivity() {
 
     private fun endGame() {
         // TODO: send score / correctCount / wrongCount / wrongWords to ResultActivity (Ozan)
-        Toast.makeText(this, getString(R.string.game_finished, score), Toast.LENGTH_LONG).show()
+//        Toast.makeText(this, getString(R.string.game_finished, score), Toast.LENGTH_LONG).show()
+//        finish()
+
+        val intent = Intent(this, ResultActivity::class.java)
+
+        intent.putExtra("score", score)
+        intent.putExtra("correctCount", correctCount)
+        intent.putExtra("wrongCount", wrongCount)
+        intent.putExtra("wrongWords", wrongWords)
+
+        startActivity(intent)
         finish()
+
     }
 
     override fun onDestroy() {
