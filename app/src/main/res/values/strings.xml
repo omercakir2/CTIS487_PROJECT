@@ -41,4 +41,12 @@
     <string name="podium_col_points">POINTS</string>
     <string name="podium_empty">No scores yet</string>
     <string name="podium_home">Home</string>
+
+    <!-- Worker Stringleri -->
+    <string name="notif_channel_name">Daily practice</string>
+    <string name="notif_channel_description">Word of the day and daily practice reminder</string>
+    <string name="notif_word_title">Word of the day: %1$s</string>
+    <string name="notif_word_text">%1$s. Ready for today\'s practice?</string>
+    <string name="notif_generic_title">Time to practice!</string>
+    <string name="notif_generic_text">Keep your streak going. Play a quick SynoMatch round.</string>
 </resources>
