@@ -1,0 +1,868 @@
+{
+  "words": [
+    {
+      "id": 1,
+      "word": "Happy",
+      "meaning": "Feeling or showing pleasure",
+      "synonyms": [
+        "Glad",
+        "Joyful",
+        "Cheerful"
+      ],
+      "options": [
+        "Cold",
+        "Glad",
+        "Angry",
+        "Tired"
+      ],
+      "answer": "Glad",
+      "level": "easy"
+    },
+    {
+      "id": 2,
+      "word": "Big",
+      "meaning": "Of considerable size",
+      "synonyms": [
+        "Large",
+        "Huge",
+        "Enormous"
+      ],
+      "options": [
+        "Large",
+        "Weak",
+        "Slow",
+        "Tiny"
+      ],
+      "answer": "Large",
+      "level": "easy"
+    },
+    {
+      "id": 3,
+      "word": "Fast",
+      "meaning": "Moving at high speed",
+      "synonyms": [
+        "Quick",
+        "Rapid",
+        "Swift"
+      ],
+      "options": [
+        "Quick",
+        "Heavy",
+        "Quiet",
+        "Late"
+      ],
+      "answer": "Quick",
+      "level": "easy"
+    },
+    {
+      "id": 4,
+      "word": "Smart",
+      "meaning": "Having or showing intelligence",
+      "synonyms": [
+        "Clever",
+        "Bright",
+        "Intelligent"
+      ],
+      "options": [
+        "Clever",
+        "Rude",
+        "Lazy",
+        "Shy"
+      ],
+      "answer": "Clever",
+      "level": "easy"
+    },
+    {
+      "id": 5,
+      "word": "Begin",
+      "meaning": "To start doing something",
+      "synonyms": [
+        "Start",
+        "Commence",
+        "Launch"
+      ],
+      "options": [
+        "Finish",
+        "Stop",
+        "Start",
+        "Break"
+      ],
+      "answer": "Start",
+      "level": "easy"
+    },
+    {
+      "id": 6,
+      "word": "Small",
+      "meaning": "Not large in size",
+      "synonyms": [
+        "Tiny",
+        "Little",
+        "Petite"
+      ],
+      "options": [
+        "Huge",
+        "Warm",
+        "Tiny",
+        "Loud"
+      ],
+      "answer": "Tiny",
+      "level": "easy"
+    },
+    {
+      "id": 7,
+      "word": "Sad",
+      "meaning": "Feeling unhappy",
+      "synonyms": [
+        "Unhappy",
+        "Gloomy",
+        "Sorrowful"
+      ],
+      "options": [
+        "Proud",
+        "Eager",
+        "Unhappy",
+        "Excited"
+      ],
+      "answer": "Unhappy",
+      "level": "easy"
+    },
+    {
+      "id": 8,
+      "word": "Angry",
+      "meaning": "Feeling strong displeasure",
+      "synonyms": [
+        "Furious",
+        "Mad",
+        "Irate"
+      ],
+      "options": [
+        "Calm",
+        "Polite",
+        "Furious",
+        "Sleepy"
+      ],
+      "answer": "Furious",
+      "level": "easy"
+    },
+    {
+      "id": 9,
+      "word": "Pretty",
+      "meaning": "Pleasing to look at",
+      "synonyms": [
+        "Beautiful",
+        "Lovely",
+        "Attractive"
+      ],
+      "options": [
+        "Rough",
+        "Ugly",
+        "Dull",
+        "Beautiful"
+      ],
+      "answer": "Beautiful",
+      "level": "easy"
+    },
+    {
+      "id": 10,
+      "word": "Quiet",
+      "meaning": "Making little or no noise",
+      "synonyms": [
+        "Silent",
+        "Hushed",
+        "Peaceful"
+      ],
+      "options": [
+        "Rapid",
+        "Noisy",
+        "Busy",
+        "Silent"
+      ],
+      "answer": "Silent",
+      "level": "easy"
+    },
+    {
+      "id": 11,
+      "word": "Strong",
+      "meaning": "Having great physical power",
+      "synonyms": [
+        "Powerful",
+        "Sturdy",
+        "Mighty"
+      ],
+      "options": [
+        "Fragile",
+        "Slim",
+        "Powerful",
+        "Calm"
+      ],
+      "answer": "Powerful",
+      "level": "easy"
+    },
+    {
+      "id": 12,
+      "word": "Rich",
+      "meaning": "Having a lot of money",
+      "synonyms": [
+        "Wealthy",
+        "Affluent",
+        "Prosperous"
+      ],
+      "options": [
+        "Poor",
+        "Wealthy",
+        "Greedy",
+        "Humble"
+      ],
+      "answer": "Wealthy",
+      "level": "easy"
+    },
+    {
+      "id": 13,
+      "word": "Funny",
+      "meaning": "Causing laughter",
+      "synonyms": [
+        "Amusing",
+        "Humorous",
+        "Comical"
+      ],
+      "options": [
+        "Gloomy",
+        "Serious",
+        "Amusing",
+        "Boring"
+      ],
+      "answer": "Amusing",
+      "level": "easy"
+    },
+    {
+      "id": 14,
+      "word": "Hard",
+      "meaning": "Not easy to do or understand",
+      "synonyms": [
+        "Difficult",
+        "Tough",
+        "Challenging"
+      ],
+      "options": [
+        "Difficult",
+        "Easy",
+        "Soft",
+        "Gentle"
+      ],
+      "answer": "Difficult",
+      "level": "easy"
+    },
+    {
+      "id": 15,
+      "word": "Tired",
+      "meaning": "Needing rest or sleep",
+      "synonyms": [
+        "Exhausted",
+        "Weary",
+        "Sleepy"
+      ],
+      "options": [
+        "Cheerful",
+        "Energetic",
+        "Hungry",
+        "Exhausted"
+      ],
+      "answer": "Exhausted",
+      "level": "easy"
+    },
+    {
+      "id": 16,
+      "word": "Choose",
+      "meaning": "To pick from several options",
+      "synonyms": [
+        "Select",
+        "Pick",
+        "Decide on"
+      ],
+      "options": [
+        "Refuse",
+        "Select",
+        "Ignore",
+        "Lose"
+      ],
+      "answer": "Select",
+      "level": "easy"
+    },
+    {
+      "id": 17,
+      "word": "Brave",
+      "meaning": "Ready to face danger or pain",
+      "synonyms": [
+        "Courageous",
+        "Bold",
+        "Fearless"
+      ],
+      "options": [
+        "Gentle",
+        "Calm",
+        "Scared",
+        "Courageous"
+      ],
+      "answer": "Courageous",
+      "level": "medium"
+    },
+    {
+      "id": 18,
+      "word": "Ancient",
+      "meaning": "Belonging to the very distant past",
+      "synonyms": [
+        "Archaic",
+        "Old",
+        "Antique"
+      ],
+      "options": [
+        "Modern",
+        "Archaic",
+        "Fresh",
+        "Recent"
+      ],
+      "answer": "Archaic",
+      "level": "medium"
+    },
+    {
+      "id": 19,
+      "word": "Generous",
+      "meaning": "Willing to give more than expected",
+      "synonyms": [
+        "Charitable",
+        "Giving",
+        "Lavish"
+      ],
+      "options": [
+        "Timid",
+        "Selfish",
+        "Strict",
+        "Charitable"
+      ],
+      "answer": "Charitable",
+      "level": "medium"
+    },
+    {
+      "id": 20,
+      "word": "Stubborn",
+      "meaning": "Refusing to change one's mind",
+      "synonyms": [
+        "Obstinate",
+        "Headstrong",
+        "Unyielding"
+      ],
+      "options": [
+        "Adaptable",
+        "Obstinate",
+        "Gentle",
+        "Careless"
+      ],
+      "answer": "Obstinate",
+      "level": "medium"
+    },
+    {
+      "id": 21,
+      "word": "Abandon",
+      "meaning": "To leave behind completely",
+      "synonyms": [
+        "Desert",
+        "Forsake",
+        "Leave"
+      ],
+      "options": [
+        "Protect",
+        "Follow",
+        "Desert",
+        "Collect"
+      ],
+      "answer": "Desert",
+      "level": "medium"
+    },
+    {
+      "id": 22,
+      "word": "Fragile",
+      "meaning": "Easily broken or damaged",
+      "synonyms": [
+        "Delicate",
+        "Breakable",
+        "Frail"
+      ],
+      "options": [
+        "Delicate",
+        "Solid",
+        "Durable",
+        "Heavy"
+      ],
+      "answer": "Delicate",
+      "level": "medium"
+    },
+    {
+      "id": 23,
+      "word": "Ordinary",
+      "meaning": "Not special or unusual",
+      "synonyms": [
+        "Common",
+        "Normal",
+        "Typical"
+      ],
+      "options": [
+        "Strange",
+        "Rare",
+        "Unique",
+        "Common"
+      ],
+      "answer": "Common",
+      "level": "medium"
+    },
+    {
+      "id": 24,
+      "word": "Reluctant",
+      "meaning": "Not wanting to do something",
+      "synonyms": [
+        "Hesitant",
+        "Unwilling",
+        "Loath"
+      ],
+      "options": [
+        "Certain",
+        "Eager",
+        "Keen",
+        "Hesitant"
+      ],
+      "answer": "Hesitant",
+      "level": "medium"
+    },
+    {
+      "id": 25,
+      "word": "Enormous",
+      "meaning": "Extremely large",
+      "synonyms": [
+        "Gigantic",
+        "Massive",
+        "Immense"
+      ],
+      "options": [
+        "Slight",
+        "Gigantic",
+        "Tiny",
+        "Narrow"
+      ],
+      "answer": "Gigantic",
+      "level": "medium"
+    },
+    {
+      "id": 26,
+      "word": "Cautious",
+      "meaning": "Careful to avoid danger",
+      "synonyms": [
+        "Careful",
+        "Wary",
+        "Prudent"
+      ],
+      "options": [
+        "Noisy",
+        "Curious",
+        "Reckless",
+        "Careful"
+      ],
+      "answer": "Careful",
+      "level": "medium"
+    },
+    {
+      "id": 27,
+      "word": "Vanish",
+      "meaning": "To go out of sight suddenly",
+      "synonyms": [
+        "Disappear",
+        "Fade",
+        "Evaporate"
+      ],
+      "options": [
+        "Appear",
+        "Arrive",
+        "Disappear",
+        "Shine"
+      ],
+      "answer": "Disappear",
+      "level": "medium"
+    },
+    {
+      "id": 28,
+      "word": "Honest",
+      "meaning": "Free of lies and cheating",
+      "synonyms": [
+        "Truthful",
+        "Sincere",
+        "Upright"
+      ],
+      "options": [
+        "Truthful",
+        "Jealous",
+        "Deceitful",
+        "Clumsy"
+      ],
+      "answer": "Truthful",
+      "level": "medium"
+    },
+    {
+      "id": 29,
+      "word": "Delicious",
+      "meaning": "Having a very pleasant taste",
+      "synonyms": [
+        "Tasty",
+        "Yummy",
+        "Flavorful"
+      ],
+      "options": [
+        "Sour",
+        "Bland",
+        "Tasty",
+        "Bitter"
+      ],
+      "answer": "Tasty",
+      "level": "medium"
+    },
+    {
+      "id": 30,
+      "word": "Calm",
+      "meaning": "Peaceful and without worry",
+      "synonyms": [
+        "Serene",
+        "Tranquil",
+        "Relaxed"
+      ],
+      "options": [
+        "Serene",
+        "Furious",
+        "Anxious",
+        "Noisy"
+      ],
+      "answer": "Serene",
+      "level": "medium"
+    },
+    {
+      "id": 31,
+      "word": "Weird",
+      "meaning": "Strange or unusual",
+      "synonyms": [
+        "Odd",
+        "Bizarre",
+        "Peculiar"
+      ],
+      "options": [
+        "Normal",
+        "Boring",
+        "Odd",
+        "Familiar"
+      ],
+      "answer": "Odd",
+      "level": "medium"
+    },
+    {
+      "id": 32,
+      "word": "Improve",
+      "meaning": "To make something better",
+      "synonyms": [
+        "Enhance",
+        "Upgrade",
+        "Refine"
+      ],
+      "options": [
+        "Damage",
+        "Waste",
+        "Enhance",
+        "Delay"
+      ],
+      "answer": "Enhance",
+      "level": "medium"
+    },
+    {
+      "id": 33,
+      "word": "Ephemeral",
+      "meaning": "Lasting for a very short time",
+      "synonyms": [
+        "Fleeting",
+        "Transient",
+        "Momentary"
+      ],
+      "options": [
+        "Fleeting",
+        "Sturdy",
+        "Visible",
+        "Eternal"
+      ],
+      "answer": "Fleeting",
+      "level": "hard"
+    },
+    {
+      "id": 34,
+      "word": "Meticulous",
+      "meaning": "Showing great attention to detail",
+      "synonyms": [
+        "Thorough",
+        "Precise",
+        "Painstaking"
+      ],
+      "options": [
+        "Vague",
+        "Careless",
+        "Hasty",
+        "Thorough"
+      ],
+      "answer": "Thorough",
+      "level": "hard"
+    },
+    {
+      "id": 35,
+      "word": "Ubiquitous",
+      "meaning": "Found everywhere",
+      "synonyms": [
+        "Omnipresent",
+        "Widespread",
+        "Pervasive"
+      ],
+      "options": [
+        "Remote",
+        "Hidden",
+        "Scarce",
+        "Omnipresent"
+      ],
+      "answer": "Omnipresent",
+      "level": "hard"
+    },
+    {
+      "id": 36,
+      "word": "Benevolent",
+      "meaning": "Kind and well-meaning",
+      "synonyms": [
+        "Compassionate",
+        "Kindly",
+        "Benign"
+      ],
+      "options": [
+        "Indifferent",
+        "Greedy",
+        "Compassionate",
+        "Hostile"
+      ],
+      "answer": "Compassionate",
+      "level": "hard"
+    },
+    {
+      "id": 37,
+      "word": "Candid",
+      "meaning": "Open and honest in speech",
+      "synonyms": [
+        "Frank",
+        "Forthright",
+        "Straightforward"
+      ],
+      "options": [
+        "Secretive",
+        "Timid",
+        "Frank",
+        "Evasive"
+      ],
+      "answer": "Frank",
+      "level": "hard"
+    },
+    {
+      "id": 38,
+      "word": "Obsolete",
+      "meaning": "No longer used or needed",
+      "synonyms": [
+        "Outdated",
+        "Outmoded",
+        "Defunct"
+      ],
+      "options": [
+        "Current",
+        "Essential",
+        "Trendy",
+        "Outdated"
+      ],
+      "answer": "Outdated",
+      "level": "hard"
+    },
+    {
+      "id": 39,
+      "word": "Scrutinize",
+      "meaning": "To examine very carefully",
+      "synonyms": [
+        "Inspect",
+        "Analyze",
+        "Examine"
+      ],
+      "options": [
+        "Ignore",
+        "Overlook",
+        "Skim",
+        "Inspect"
+      ],
+      "answer": "Inspect",
+      "level": "hard"
+    },
+    {
+      "id": 40,
+      "word": "Pragmatic",
+      "meaning": "Focused on what works in reality",
+      "synonyms": [
+        "Realistic",
+        "Practical",
+        "Sensible"
+      ],
+      "options": [
+        "Fanciful",
+        "Idealistic",
+        "Realistic",
+        "Wasteful"
+      ],
+      "answer": "Realistic",
+      "level": "hard"
+    },
+    {
+      "id": 41,
+      "word": "Eloquent",
+      "meaning": "Fluent and persuasive in speaking",
+      "synonyms": [
+        "Articulate",
+        "Expressive",
+        "Persuasive"
+      ],
+      "options": [
+        "Awkward",
+        "Articulate",
+        "Reserved",
+        "Hesitant"
+      ],
+      "answer": "Articulate",
+      "level": "hard"
+    },
+    {
+      "id": 42,
+      "word": "Mitigate",
+      "meaning": "To make something less severe",
+      "synonyms": [
+        "Alleviate",
+        "Ease",
+        "Lessen"
+      ],
+      "options": [
+        "Alleviate",
+        "Ignore",
+        "Provoke",
+        "Worsen"
+      ],
+      "answer": "Alleviate",
+      "level": "hard"
+    },
+    {
+      "id": 43,
+      "word": "Ambiguous",
+      "meaning": "Open to more than one meaning",
+      "synonyms": [
+        "Unclear",
+        "Vague",
+        "Equivocal"
+      ],
+      "options": [
+        "Literal",
+        "Unclear",
+        "Precise",
+        "Obvious"
+      ],
+      "answer": "Unclear",
+      "level": "hard"
+    },
+    {
+      "id": 44,
+      "word": "Resilient",
+      "meaning": "Able to recover quickly from difficulty",
+      "synonyms": [
+        "Tough",
+        "Hardy",
+        "Durable"
+      ],
+      "options": [
+        "Tough",
+        "Timid",
+        "Brittle",
+        "Lazy"
+      ],
+      "answer": "Tough",
+      "level": "hard"
+    },
+    {
+      "id": 45,
+      "word": "Diligent",
+      "meaning": "Showing steady effort and care",
+      "synonyms": [
+        "Hardworking",
+        "Industrious",
+        "Persistent"
+      ],
+      "options": [
+        "Hardworking",
+        "Lazy",
+        "Distracted",
+        "Careless"
+      ],
+      "answer": "Hardworking",
+      "level": "hard"
+    },
+    {
+      "id": 46,
+      "word": "Concise",
+      "meaning": "Giving much information in few words",
+      "synonyms": [
+        "Brief",
+        "Succinct",
+        "Compact"
+      ],
+      "options": [
+        "Rambling",
+        "Brief",
+        "Wordy",
+        "Lengthy"
+      ],
+      "answer": "Brief",
+      "level": "hard"
+    },
+    {
+      "id": 47,
+      "word": "Zealous",
+      "meaning": "Full of energy for a cause",
+      "synonyms": [
+        "Passionate",
+        "Fervent",
+        "Ardent"
+      ],
+      "options": [
+        "Modest",
+        "Indifferent",
+        "Gentle",
+        "Passionate"
+      ],
+      "answer": "Passionate",
+      "level": "hard"
+    },
+    {
+      "id": 48,
+      "word": "Lucid",
+      "meaning": "Easy to understand and well expressed",
+      "synonyms": [
+        "Coherent",
+        "Clear",
+        "Intelligible"
+      ],
+      "options": [
+        "Confusing",
+        "Muddled",
+        "Obscure",
+        "Coherent"
+      ],
+      "answer": "Coherent",
+      "level": "hard"
+    }
+  ]
+}
