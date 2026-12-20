@@ -232,10 +232,6 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun endGame() {
-        // TODO: send score / correctCount / wrongCount / wrongWords to ResultActivity (Ozan)
-//        Toast.makeText(this, getString(R.string.game_finished, score), Toast.LENGTH_LONG).show()
-//        finish()
-
         val intent = Intent(this, ResultActivity::class.java)
 
         intent.putExtra("score", score)

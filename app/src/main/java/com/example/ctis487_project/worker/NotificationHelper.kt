@@ -31,7 +31,7 @@ object NotificationHelper {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    /** minSdk is 34, so POST_NOTIFICATIONS is always a runtime permission. */
+    /** POST_NOTIFICATIONS is a runtime permission on Android 13+ (asked in MainActivity). */
     fun hasPermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
