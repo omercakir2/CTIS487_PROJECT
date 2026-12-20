@@ -18,7 +18,11 @@ import com.example.ctis487_project.databinding.ActivityGameBinding
 import com.example.ctis487_project.util.GameConstants
 import com.example.ctis487_project.util.SoundManager
 import kotlin.math.abs
-
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
+import com.example.ctis487_project.data.repository.WordRepository
+import com.example.ctis487_project.data.repository.WordResult
+import kotlinx.coroutines.launch
 class GameActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityGameBinding
@@ -49,28 +53,49 @@ class GameActivity : AppCompatActivity() {
 
         sounds = SoundManager(this)
 
-        // Shuffle the question order and the options of each card
-        words = FakeWords.list
+        binding.rvCards.layoutManager = object : LinearLayoutManager(this, HORIZONTAL, false) {
+            override fun canScrollHorizontally() = false
+        }
+
+        setupGestures()
+        loadWords()
+    }
+
+    private fun loadWords() {
+        binding.progressLoading.isVisible = true
+        binding.btnSkip.isEnabled = false // henüz kart yok
+
+        lifecycleScope.launch {
+            val result = WordRepository(this@GameActivity).getWords()
+            binding.progressLoading.isVisible = false
+
+            when (result) {
+                is WordResult.Success -> startGame(result.words)
+                is WordResult.Error -> {
+                    Toast.makeText(this@GameActivity, result.message, Toast.LENGTH_LONG).show()
+                    finish()
+                }
+            }
+        }
+    }
+
+    private fun startGame(allWords: List<Word>) {
+        words = allWords
             .shuffled()
             .take(GameConstants.QUESTION_COUNT)
             .map { it.copy(options = it.options.shuffled()) }
 
         adapter = CardAdapter(words) { position, option -> onAnswer(position, option) }
-        // One card at a time; the user cannot scroll by hand, the game moves the list
-        binding.rvCards.layoutManager = object : LinearLayoutManager(this, HORIZONTAL, false) {
-            override fun canScrollHorizontally() = false
-        }
         binding.rvCards.adapter = adapter
 
         binding.progressGame.max = words.size
-        // Before answering: "I don't know". After answering: "Next"
         binding.btnSkip.setOnClickListener {
             if (answered) goNext() else onAnswer(currentIndex, null)
         }
-
-        setupGestures()
+        binding.btnSkip.isEnabled = true
         updateHud()
     }
+
 
     private fun setupGestures() {
         val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
