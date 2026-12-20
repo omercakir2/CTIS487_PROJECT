@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.room.withTransaction
 import com.example.ctis487_project.data.local.AppDatabase
@@ -43,8 +44,9 @@ class ResultActivity : AppCompatActivity() {
         correctCount = intent.getIntExtra("correctCount", 0)
         wrongCount = intent.getIntExtra("wrongCount", 0)
 
-        wrongWords = intent
-            .getSerializableExtra("wrongWords", ArrayList::class.java)
+        // IntentCompat: the typed getSerializableExtra only exists on Android 13+
+        wrongWords = IntentCompat
+            .getSerializableExtra(intent, "wrongWords", ArrayList::class.java)
             ?.filterIsInstance<Word>() ?: emptyList()
 
         saved = savedInstanceState?.getBoolean("saved") ?: false

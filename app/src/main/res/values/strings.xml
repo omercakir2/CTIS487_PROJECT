@@ -16,7 +16,6 @@
     <string name="game_lives_label">LIVES</string>
     <string name="game_question_format">%1$d / %2$d</string>
     <string name="game_lives_format">♥ %1$d</string>
-    <string name="game_finished">Game finished! Score: %1$d</string>
     <string name="game_next">Next</string>
     <string name="game_hint_swipe">Swipe left for the next card</string>
     <string name="card_answer_label">CORRECT ANSWER</string>
