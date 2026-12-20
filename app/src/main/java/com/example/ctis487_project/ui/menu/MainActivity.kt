@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.ctis487_project.databinding.ActivityMainBinding
 import com.example.ctis487_project.ui.game.GameActivity
+import com.example.ctis487_project.ui.scores.PodiumActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -35,6 +36,9 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnStart.setOnClickListener {
             startActivity(Intent(this, GameActivity::class.java))
+        }
+        binding.btnPodium.setOnClickListener {
+            startActivity(Intent(this, PodiumActivity::class.java))
         }
     }
 }
