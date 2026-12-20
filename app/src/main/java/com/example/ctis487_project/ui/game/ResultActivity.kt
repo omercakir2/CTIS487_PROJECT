@@ -2,6 +2,7 @@ package com.example.ctis487_project.ui.game
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -13,6 +14,11 @@ import com.example.ctis487_project.data.model.WrongWordEntity
 import com.example.ctis487_project.databinding.ActivityGameOverBinding
 import com.example.ctis487_project.ui.game.GameActivity
 import kotlinx.coroutines.launch
+import nl.dionsegijn.konfetti.core.Party
+import nl.dionsegijn.konfetti.core.Position
+import nl.dionsegijn.konfetti.core.emitter.Emitter
+import nl.dionsegijn.konfetti.xml.KonfettiView
+import java.util.concurrent.TimeUnit
 
 class ResultActivity : AppCompatActivity() {
 
@@ -60,6 +66,16 @@ class ResultActivity : AppCompatActivity() {
         binding.btnPlayAgain.setOnClickListener {
             startActivity(Intent(this, GameActivity::class.java))
             finish()
+        }
+
+        if (savedInstanceState == null) {
+            lifecycleScope.launch {
+                val highScore = db.scoreDao().getHighScore() ?: 0
+
+                if (score > highScore) {
+                    celebrate()
+                }
+            }
         }
     }
 
@@ -116,6 +132,32 @@ class ResultActivity : AppCompatActivity() {
                 ).show()
             }
         }
+    }
+
+    private fun celebrate() {
+        val konfettiView = KonfettiView(this)
+
+        addContentView(
+            konfettiView,
+            ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        konfettiView.start(
+            Party(
+                speed = 5f,
+                maxSpeed = 15f,
+                damping = 0.9f,
+                spread = 360,
+                timeToLive = 1500L,
+                position = Position.Relative(0.5, 0.3),
+                emitter = Emitter(
+                    1, TimeUnit.SECONDS
+                ).perSecond(40)
+            )
+        )
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
