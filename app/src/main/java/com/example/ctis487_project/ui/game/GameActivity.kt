@@ -35,10 +35,10 @@ class GameActivity : AppCompatActivity() {
     private var lives = GameConstants.MAX_LIVES
     private var correctCount = 0
     private var wrongCount = 0
-    private val wrongWords = ArrayList<Word>() // for the Kelime Defteri / result screen later
-    private var answered = false               // current card already answered?
-    private var isSliding = false              // slide-out animation running?
-    private var swipeDetected = false          // set by onFling, read by the touch listener
+    private val wrongWords = ArrayList<Word>()
+    private var answered = false
+    private var isSliding = false
+    private var swipeDetected = false
 
     private val handler = Handler(Looper.getMainLooper())
     private val autoNext = Runnable { goNext() }
@@ -63,7 +63,7 @@ class GameActivity : AppCompatActivity() {
 
     private fun loadWords() {
         binding.progressLoading.isVisible = true
-        binding.btnSkip.isEnabled = false // henüz kart yok
+        binding.btnSkip.isEnabled = false
 
         lifecycleScope.launch {
             val result = WordRepository(this@GameActivity).getWords()
@@ -123,12 +123,10 @@ class GameActivity : AppCompatActivity() {
             }
         })
 
-        // The RecyclerView shows every touch to this listener before the card's options
         binding.rvCards.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
             override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
                 detector.onTouchEvent(e)
                 if (swipeDetected) {
-                    // Take the touch: the option under the finger gets CANCEL, not a click
                     swipeDetected = false
                     return true
                 }
@@ -137,7 +135,6 @@ class GameActivity : AppCompatActivity() {
         })
     }
 
-    /** [chosen] is null when the player pressed "I don't know". */
     private fun onAnswer(position: Int, chosen: String?) {
         if (answered || position != currentIndex) return
         answered = true
@@ -162,7 +159,6 @@ class GameActivity : AppCompatActivity() {
         if (isCorrect) {
             handler.postDelayed(autoNext, GameConstants.NEXT_CARD_DELAY_MS)
         } else {
-            // Show the back face and wait for the player (swipe or Next)
             handler.postDelayed(autoFlip, GameConstants.FLIP_DELAY_MS)
             binding.tvHint.setText(R.string.game_hint_swipe)
 
@@ -172,7 +168,6 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
-    /** Tap on an answered card: turn it over (and stop the automatic next card). */
     private fun onCardTap() {
         if (!answered || isSliding) return
         handler.removeCallbacks(autoNext)
@@ -181,12 +176,10 @@ class GameActivity : AppCompatActivity() {
         binding.tvHint.setText(R.string.game_hint_swipe)
     }
 
-    /** Flips the current card and plays the flip sound (only if it really flipped). */
     private fun flipCurrentCard() {
         if (adapter.toggleFlip(currentIndex)) sounds.playFlip()
     }
 
-    /** Swipe left, Next button or the automatic timer: slide the card away. */
     private fun goNext() {
         if (!answered || isSliding || CardFlipAnimator.isRunning) return
         handler.removeCallbacks(autoNext)
@@ -212,7 +205,6 @@ class GameActivity : AppCompatActivity() {
         }
         answered = false
         binding.rvCards.scrollToPosition(currentIndex)
-        // When the new card is laid out, slide it in from the right
         binding.rvCards.doOnNextLayout {
             binding.rvCards.layoutManager?.findViewByPosition(currentIndex)
                 ?.let { CardSwipeAnimator.slideIn(it) }

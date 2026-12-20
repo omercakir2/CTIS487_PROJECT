@@ -14,7 +14,6 @@ import androidx.core.content.ContextCompat
 import com.example.ctis487_project.R
 import com.example.ctis487_project.ui.menu.MainActivity
 
-/** Creates the notification channel and shows the daily practice reminder. */
 object NotificationHelper {
 
     const val CHANNEL_ID = "daily_practice"
@@ -31,14 +30,13 @@ object NotificationHelper {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    /** POST_NOTIFICATIONS is a runtime permission on Android 13+ (asked in MainActivity). */
     fun hasPermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
 
-    @SuppressLint("MissingPermission") // checked by hasPermission() just below
+    @SuppressLint("MissingPermission")
     fun showDailyReminder(context: Context, title: String, text: String) {
-        if (!hasPermission(context)) return // user has not allowed notifications
+        if (!hasPermission(context)) return
 
         val openApp = PendingIntent.getActivity(
             context,

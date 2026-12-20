@@ -44,7 +44,6 @@ class ResultActivity : AppCompatActivity() {
         correctCount = intent.getIntExtra("correctCount", 0)
         wrongCount = intent.getIntExtra("wrongCount", 0)
 
-        // IntentCompat: the typed getSerializableExtra only exists on Android 13+
         wrongWords = IntentCompat
             .getSerializableExtra(intent, "wrongWords", ArrayList::class.java)
             ?.filterIsInstance<Word>() ?: emptyList()

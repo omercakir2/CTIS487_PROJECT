@@ -7,14 +7,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
-/** Single Retrofit instance for the app. */
 object RetrofitClient {
 
-    // Retrofit requires a base URL; the real address is given per request via @Url.
     private const val BASE_URL = "https://www.jsonkeeper.com/"
 
-    // words.json hosted on jsonkeeper. If the request fails, the repository falls back
-    // to the Room cache, then to the copy bundled in assets.
     const val WORDS_URL = "https://jsonkeeper.com/b/JTAEN"
 
     private val okHttp: OkHttpClient by lazy {

@@ -16,10 +16,9 @@ class PodiumActivity : AppCompatActivity() {
         binding = ActivityPodiumBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.rvPodium.adapter = adapter // layoutManager XML'de verilmiş
+        binding.rvPodium.adapter = adapter
         binding.btnHome.setOnClickListener { finish() }
 
-        // LiveData: tablo değişince liste kendiliğinden yenilenir
         AppDatabase.getDatabase(this).scoreDao().getAll().observe(this) { scores ->
             adapter.submit(scores)
             binding.tvEmpty.isVisible = scores.isEmpty()

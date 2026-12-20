@@ -9,11 +9,6 @@ import com.example.ctis487_project.data.repository.WordRepository
 import com.example.ctis487_project.data.repository.WordResult
 import java.time.LocalDate
 
-/**
- * Background job (once a day):
- *  1. refreshes the vocabulary through [WordRepository] (it also refreshes the cache once Room is wired in)
- *  2. shows the "word of the day" practice reminder.
- */
 class WordSyncWorker(
     context: Context,
     params: WorkerParameters
@@ -31,9 +26,6 @@ class WordSyncWorker(
                 Result.success()
             }
             is WordResult.Error -> {
-                // No data at all: retry quietly with WorkManager's backoff.
-                // Only on the last attempt show a generic reminder, so the user
-                // never gets duplicate notifications for the same day.
                 if (runAttemptCount < MAX_ATTEMPTS) {
                     Result.retry()
                 } else {
@@ -48,7 +40,6 @@ class WordSyncWorker(
         }
     }
 
-    /** Same word all day (and on every device), a new one tomorrow. */
     private fun wordOfTheDay(words: List<Word>): Word {
         val sorted = words.sortedBy { it.id }
         return sorted[(LocalDate.now().toEpochDay() % sorted.size).toInt()]
