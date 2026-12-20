@@ -1,6 +1,7 @@
 package com.example.ctis487_project.data.repository
 
 import android.content.Context
+import com.example.ctis487_project.data.local.AppDatabase
 import com.example.ctis487_project.data.model.Word
 import com.example.ctis487_project.data.remote.RetrofitClient
 import com.example.ctis487_project.data.remote.WordApi
@@ -52,7 +53,7 @@ interface WordCache {
 class WordRepository(
     context: Context,
     private val api: WordApi = RetrofitClient.wordApi,
-    private val cache: WordCache? = null
+    private val cache: WordCache? = RoomWordCache(AppDatabase.getDatabase(context))
 ) {
 
     private val appContext = context.applicationContext
