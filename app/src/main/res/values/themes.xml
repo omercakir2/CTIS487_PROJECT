@@ -10,11 +10,6 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <!-- Buttons -->
-    <!--
-        Buttons are androidx.appcompat.widget.AppCompatButton with their own
-        drawable backgrounds, so they look the same whatever the app theme is.
-    -->
     <style name="SynoButton">
         <item name="android:layout_height">56dp</item>
         <item name="android:minHeight">0dp</item>
@@ -50,7 +45,6 @@
         <item name="drawableTint">@color/primary</item>
     </style>
 
-    <!-- A candidate word on the card -->
     <style name="CardOption">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">0dp</item>
@@ -69,7 +63,6 @@
         <item name="android:maxLines">1</item>
     </style>
 
-    <!-- Small grey caps label -->
     <style name="SynoLabel">
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/text_secondary</item>

@@ -5,7 +5,6 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Back card, tilted -->
     <group
         android:pivotX="54"
         android:pivotY="54"
@@ -15,12 +14,10 @@
             android:pathData="M42,31 h24 a5,5 0 0 1 5,5 v36 a5,5 0 0 1 -5,5 h-24 a5,5 0 0 1 -5,-5 v-36 a5,5 0 0 1 5,-5 z" />
     </group>
 
-    <!-- Front card body -->
     <path
         android:fillColor="#FFFFFFFF"
         android:pathData="M41,30 h26 a5,5 0 0 1 5,5 v38 a5,5 0 0 1 -5,5 h-26 a5,5 0 0 1 -5,-5 v-38 a5,5 0 0 1 5,-5 z" />
 
-    <!-- Header band (given word) -->
     <path
         android:fillColor="#FF5B5F73"
         android:pathData="M41,30 h26 a5,5 0 0 1 5,5 v7 h-36 v-7 a5,5 0 0 1 5,-5 z" />
@@ -28,7 +25,6 @@
         android:fillColor="#FFFFFFFF"
         android:pathData="M45.5,34.5 h17 a1.5,1.5 0 0 1 0,3 h-17 a1.5,1.5 0 0 1 0,-3 z" />
 
-    <!-- Candidate words -->
     <path
         android:fillColor="#FFD6D8E0"
         android:pathData="M47.5,47 h13 a1.5,1.5 0 0 1 0,3 h-13 a1.5,1.5 0 0 1 0,-3 z" />
@@ -36,7 +32,6 @@
         android:fillColor="#FFD6D8E0"
         android:pathData="M45.5,54 h17 a1.5,1.5 0 0 1 0,3 h-17 a1.5,1.5 0 0 1 0,-3 z" />
 
-    <!-- Correct answer, highlighted -->
     <path
         android:fillColor="#FFD1FAE5"
         android:pathData="M43.5,59 h21 a3.5,3.5 0 0 1 0,7 h-21 a3.5,3.5 0 0 1 0,-7 z" />

@@ -17,13 +17,10 @@ import com.example.ctis487_project.worker.WordSyncScheduler
 
 class MainActivity : AppCompatActivity() {
 
-    // View Binding: activity_main.xml -> ActivityMainBinding (findViewById yerine)
     private lateinit var binding: ActivityMainBinding
 
-    // Runs when the user answers the notification permission dialog
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            // Show the first "word of the day" right away, then the daily schedule continues
             if (granted) WordSyncScheduler.syncNow(this)
         }
 
@@ -33,7 +30,6 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Keep the layout's own 28dp padding and add the system bar insets on top of it
         val basePadding = binding.main.paddingTop
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -56,7 +52,6 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) askNotificationPermission()
     }
 
-    /** Android 13+ asks the user at runtime; the manifest line alone is not enough. */
     private fun askNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !NotificationHelper.hasPermission(this)

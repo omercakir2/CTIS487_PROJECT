@@ -12,44 +12,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
-/** Where the returned words came from. */
 enum class WordSource { NETWORK, CACHE, BUNDLED }
 
-/** What the UI receives. Loading is handled by the caller (show a ProgressBar before calling). */
 sealed class WordResult {
     data class Success(val words: List<Word>, val source: WordSource) : WordResult()
     data class Error(val message: String) : WordResult()
 }
 
-/**
- * Offline cache contract. Ozan's Room layer (WordDao + WordEntity) will provide
- * an implementation, so this PR does not depend on Room.
- */
 interface WordCache {
     suspend fun load(): List<Word>
     suspend fun save(words: List<Word>)
 }
 
-/**
- * Single source of vocabulary for the whole app.
- *
- * Order: server -> (on success) save to the cache
- *        server fails -> cache (Room, once wired in) -> words.json bundled in assets
- *        everything empty -> [WordResult.Error]
- *
- * The bundled copy means the game also works on a fresh install without internet
- * (e.g. at the demo), even before the Room cache exists.
- *
- * Usage (e.g. in GameActivity):
- *   lifecycleScope.launch {
- *       binding.progress.isVisible = true
- *       when (val r = WordRepository(this@GameActivity).getWords()) {
- *           is WordResult.Success -> startGame(r.words)
- *           is WordResult.Error   -> showError(r.message)
- *       }
- *       binding.progress.isVisible = false
- *   }
- */
 class WordRepository(
     context: Context,
     private val api: WordApi = RetrofitClient.wordApi,
@@ -85,7 +59,6 @@ class WordRepository(
         return words
     }
 
-    // A cache failure must never break a successful download or the fallback chain.
     private suspend fun saveToCache(words: List<Word>) {
         try {
             cache?.save(words)
@@ -111,10 +84,6 @@ class WordRepository(
         emptyList()
     }
 
-    /**
-     * Gson fills missing JSON fields with null even for Kotlin non-null types,
-     * so a malformed item is dropped here instead of crashing the game later.
-     */
     private fun Word.isPlayable(): Boolean = runCatching {
         word.isNotBlank() && meaning.isNotBlank() && synonyms.isNotEmpty() &&
             options.size >= 2 && answer in options

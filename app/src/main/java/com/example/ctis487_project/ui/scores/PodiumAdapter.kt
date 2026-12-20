@@ -11,11 +11,6 @@ import com.example.ctis487_project.data.model.ScoreEntity
 import com.example.ctis487_project.databinding.ItemPodiumBinding
 import com.example.ctis487_project.databinding.ItemPodiumTopBinding
 
-/**
- * One RecyclerView, two item layouts:
- *  - positions 0..2 (top 3)  -> item_podium_top.xml  (VIEW_TYPE_TOP)
- *  - position 3 and below    -> item_podium.xml      (VIEW_TYPE_NORMAL)
- */
 class PodiumAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private var scores = emptyList<ScoreEntity>()
@@ -26,10 +21,8 @@ class PodiumAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         private const val TOP_COUNT = 3
     }
 
-    // ViewHolder for the top 3 card (item_podium_top.xml)
     class TopViewHolder(val binding: ItemPodiumTopBinding) : RecyclerView.ViewHolder(binding.root)
 
-    // ViewHolder for the normal row (item_podium.xml)
     class PodiumViewHolder(val binding: ItemPodiumBinding) : RecyclerView.ViewHolder(binding.root)
 
     @SuppressLint("NotifyDataSetChanged")
@@ -38,7 +31,6 @@ class PodiumAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         notifyDataSetChanged()
     }
 
-    // Decides which layout a position uses
     override fun getItemViewType(position: Int): Int =
         if (position < TOP_COUNT) VIEW_TYPE_TOP else VIEW_TYPE_NORMAL
 

@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Podium row for the TOP 3 players (view type 0 in PodiumAdapter).
-    Ranks 4 and below use item_podium.xml (view type 1).
-    Stroke color, rank circle and trophy tint are set from code:
-    gold (1st), silver (2nd), bronze (3rd).
--->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"

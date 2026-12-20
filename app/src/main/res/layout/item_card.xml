@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    One word card for the card RecyclerView.
-    Top band  : the given word (tvTargetWord)
-    Body      : five candidate words (tvOption1 ... tvOption5)
-    Swap an option's background to @drawable/bg_option_correct or
-    @drawable/bg_option_wrong to show the result.
--->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -20,7 +13,6 @@
         android:elevation="6dp"
         android:orientation="vertical">
 
-        <!-- Given word -->
         <TextView
             android:id="@+id/tvTargetWord"
             android:layout_width="match_parent"
@@ -37,7 +29,6 @@
             android:textSize="36sp"
             tools:text="Whistle" />
 
-        <!-- Candidate words over a faint watermark -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -90,7 +81,6 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- Back face: shown after a wrong answer (flip) -->
     <LinearLayout
         android:id="@+id/cardBack"
         android:layout_width="match_parent"
